@@ -74,6 +74,7 @@ nav ul li a:hover { color: var(--text); }
 
 /* ── Demo Section Layout ── */
 .demo-section {
+  scroll-margin-top: var(--nav-h);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--col-gap);
@@ -131,4 +132,12 @@ nav ul li a:hover { color: var(--text); }
     padding-bottom: 3rem;
   }
   .demo-info { max-width: 100%; }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
