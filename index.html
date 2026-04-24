@@ -68,7 +68,59 @@
         <p>Pick a root note and chord type. JavaScript computes the intervals and renders each note as a labeled block. Built from a Logic Pro Scripter plugin I wrote — ported to the browser.</p>
       </div>
       <div class="demo-stage" id="chord-stage">
-        <!-- Chord demo — Task 5 -->
+        <div class="chord-controls">
+  <div class="chord-select-group">
+    <label for="root-select">Root</label>
+    <select id="root-select"></select>
+  </div>
+  <div class="chord-select-group">
+    <label for="type-select">Type</label>
+    <select id="type-select"></select>
+  </div>
+  <button class="chord-btn" id="generate-btn">Generate</button>
+</div>
+<div class="chord-output" id="chord-output">
+  <p class="chord-placeholder">Select a root and type, then hit Generate.</p>
+</div>
+
+<script>
+  (function() {
+    const rootSel = document.getElementById('root-select');
+    const typeSel = document.getElementById('type-select');
+    const output  = document.getElementById('chord-output');
+
+    KEY_NAMES.forEach(function(n) {
+      const o = document.createElement('option');
+      o.value = o.textContent = n;
+      rootSel.appendChild(o);
+    });
+
+    CHORD_NAMES.forEach(function(n) {
+      const o = document.createElement('option');
+      o.value = o.textContent = n;
+      typeSel.appendChild(o);
+    });
+
+    document.getElementById('generate-btn').addEventListener('click', function() {
+      const notes = getChordNotes(rootSel.value, typeSel.value);
+      output.innerHTML = '';
+      const label = document.createElement('p');
+      label.className = 'chord-name-label';
+      label.textContent = rootSel.value + ' ' + typeSel.value;
+      output.appendChild(label);
+      const blocks = document.createElement('div');
+      blocks.className = 'chord-blocks';
+      notes.forEach(function(note, i) {
+        const block = document.createElement('div');
+        block.className = 'chord-block';
+        block.style.setProperty('--block-delay', i * 0.06 + 's');
+        block.textContent = note;
+        blocks.appendChild(block);
+      });
+      output.appendChild(blocks);
+    });
+  })();
+</script>
       </div>
     </section>
 
