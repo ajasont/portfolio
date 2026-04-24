@@ -1,1 +1,67 @@
-<!-- portfolio -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jason Lee — HTML, CSS &amp; JS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="demos/chord.js"></script>
+  <script src="demos/facts.js"></script>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-name">Jason Lee</span>
+    <ul>
+      <li><a href="#css">CSS</a></li>
+      <li><a href="#chords">JavaScript</a></li>
+      <li><a href="#facts">HTML5</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <section class="demo-section" id="css">
+      <div class="demo-info">
+        <span class="demo-label">CSS 3</span>
+        <h2>Animations &amp; Layout</h2>
+        <p>Pure CSS animation using <code>@keyframes</code> and custom properties — no JavaScript required. Hover the cards below to see transitions built with <code>:hover</code>, <code>transform</code>, and CSS variables.</p>
+      </div>
+      <div class="demo-stage" id="css-stage">
+        <!-- CSS demo — Task 4 -->
+      </div>
+    </section>
+
+    <section class="demo-section" id="chords">
+      <div class="demo-info">
+        <span class="demo-label">JavaScript</span>
+        <h2>Chord Generator</h2>
+        <p>Pick a root note and chord type. JavaScript computes the intervals and renders each note as a labeled block. Built from a Logic Pro Scripter plugin I wrote — ported to the browser.</p>
+      </div>
+      <div class="demo-stage" id="chord-stage">
+        <!-- Chord demo — Task 5 -->
+      </div>
+    </section>
+
+    <section class="demo-section" id="facts">
+      <div class="demo-info">
+        <span class="demo-label">HTML 5</span>
+        <h2>Black Culture Facts</h2>
+        <p>Semantic HTML5 — <code>&lt;article&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;blockquote&gt;</code>, and <code>&lt;details&gt;</code> — with accessible markup and intentional typography. Each fact is drawn at random from a curated dataset.</p>
+      </div>
+      <div class="demo-stage" id="facts-stage">
+        <!-- Facts demo — Task 6 -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Built with HTML5, CSS3 &amp; JavaScript &mdash; no frameworks.
+  </footer>
+
+</body>
+</html>
