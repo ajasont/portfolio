@@ -135,6 +135,24 @@ nav ul li a:hover { color: var(--text); }
   .css-cards { grid-template-columns: 1fr; }
 }
 
+/* ── Inline code ── */
+code {
+  font-size: 0.8em;
+  background: var(--border);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* ── Footer ── */
+footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  border-top: 1px solid var(--border);
+}
+
 /* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
