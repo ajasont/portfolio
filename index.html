@@ -132,7 +132,35 @@
         <p>Semantic HTML5 — <code>&lt;article&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;blockquote&gt;</code>, and <code>&lt;details&gt;</code> — with accessible markup and intentional typography. Each fact is drawn at random from a curated dataset.</p>
       </div>
       <div class="demo-stage" id="facts-stage">
-        <!-- Facts demo — Task 6 -->
+        <article class="fact-article" id="fact-display">
+  <figure class="fact-figure">
+    <span class="fact-cat" id="fact-cat">—</span>
+    <blockquote class="fact-quote" id="fact-quote">
+      Click the button to reveal a fact.
+    </blockquote>
+  </figure>
+  <details class="fact-details">
+    <summary>About this project</summary>
+    <p>Facts are stored in a structured JavaScript array, each with a category and text. The <code>getRandomFact()</code> function selects one at random. Semantic elements — <code>&lt;article&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;blockquote&gt;</code>, <code>&lt;details&gt;</code> — are used throughout for accessible, meaningful markup.</p>
+  </details>
+</article>
+<button class="fact-btn" id="fact-btn" type="button">Show random fact</button>
+
+<script>
+  (function() {
+    const catEl   = document.getElementById('fact-cat');
+    const quoteEl = document.getElementById('fact-quote');
+
+    document.getElementById('fact-btn').addEventListener('click', function() {
+      const fact = getRandomFact();
+      catEl.textContent   = fact.cat;
+      quoteEl.textContent = fact.text;
+      quoteEl.style.animation = 'none';
+      quoteEl.offsetHeight; // force reflow to restart animation
+      quoteEl.style.animation = '';
+    });
+  })();
+</script>
       </div>
     </section>
 
