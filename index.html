@@ -77,9 +77,9 @@
     <label for="type-select">Type</label>
     <select id="type-select"></select>
   </div>
-  <button class="chord-btn" id="generate-btn">Generate</button>
+  <button class="chord-btn" id="generate-btn" type="button">Generate</button>
 </div>
-<div class="chord-output" id="chord-output">
+<div class="chord-output" id="chord-output" aria-live="polite">
   <p class="chord-placeholder">Select a root and type, then hit Generate.</p>
 </div>
 
@@ -103,6 +103,7 @@
 
     document.getElementById('generate-btn').addEventListener('click', function() {
       const notes = getChordNotes(rootSel.value, typeSel.value);
+      if (!notes.length) return;
       output.innerHTML = '';
       const label = document.createElement('p');
       label.className = 'chord-name-label';

@@ -10,7 +10,7 @@ const CHORD_TYPES = {
   'Dominant 7':   [0, 4, 7, 10],
   'Sus2':         [0, 2, 7],
   'Sus4':         [0, 5, 7],
-  'Add9':         [0, 4, 7, 14],
+  'Add9':         [0, 4, 7, 14],  // 14 = major 9th above octave (intentional voicing)
   'Dim 7':        [0, 3, 6, 9],
   'Half-Dim 7':   [0, 3, 6, 10],
 };
