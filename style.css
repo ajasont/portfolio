@@ -326,7 +326,6 @@ nav ul li a:hover { color: var(--text); }
   margin-bottom: 1.25rem;
 }
 
-.fact-figure { margin: 0; }
 
 .fact-cat {
   display: inline-block;
