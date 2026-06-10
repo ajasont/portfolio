@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ajasont — singer, songwriter, rapper and producer from the DMV. Full discography with links to Spotify, Apple Music, TIDAL, SoundCloud and more." />
+  <title>Ajasont — Music</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="music.css" />
+  <!-- Loaded synchronously (no defer) so globals are available when inline scripts parse in <body> -->
+  <script src="demos/discography.js"></script>
+</head>
+<body>
+
+  <nav aria-label="Main">
+    <span class="nav-name">Ajasont</span>
+    <ul>
+      <li><a href="#listen">Listen</a></li>
+      <li><a href="#discography">Discography</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="index.html">Dev&nbsp;Portfolio</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <header class="music-hero">
+      <div>
+        <p class="music-hero-kicker">Singer &middot; Songwriter &middot; Rapper &middot; Producer</p>
+        <h1>Ajasont</h1>
+        <p class="music-hero-bio">
+          Born in North Carolina, raised in New York, and matured in Maryland —
+          Ajasont blends bass-heavy melodies with thought-provoking lyrics from
+          the DMV. Self-taught and fully independent, he produces all of his own
+          instrumentals, channeling the iconic production styles of Pharrell
+          Williams and Timbaland with a playful, insightful rhyming style.
+        </p>
+        <div class="platform-links" id="platform-links" aria-label="Streaming platforms"></div>
+      </div>
+      <div class="music-player-wrap">
+        <iframe
+          src="https://open.spotify.com/embed/artist/0s905FLbkxtxs1BpOnMw5W?utm_source=generator"
+          height="420"
+          title="Ajasont on Spotify"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </div>
+    </header>
+
+    <section class="music-section" id="listen">
+      <div class="music-section-head">
+        <h2>Everywhere you stream</h2>
+        <p>Every release is distributed through UnitedMasters to all major
+        outlets — Spotify, Apple Music, TIDAL, Qobuz, SoundCloud, Yandex Music
+        and more. Pick your platform above, or browse the full catalog below.</p>
+      </div>
+    </section>
+
+    <section class="music-section" id="discography">
+      <div class="music-section-head">
+        <h2>Discography</h2>
+        <p>Albums, EPs and singles — including the annual
+        <em>Home&nbsp;For&nbsp;The&nbsp;Holidays</em> EP series, a tradition started in
+        2019 to keep family and friends in the holiday spirit every Christmas.</p>
+      </div>
+
+      <div class="disc-filters" role="group" aria-label="Filter releases">
+        <button class="disc-filter" data-filter="all" aria-pressed="true" type="button">All</button>
+        <button class="disc-filter" data-filter="album" aria-pressed="false" type="button">Albums</button>
+        <button class="disc-filter" data-filter="ep" aria-pressed="false" type="button">EPs</button>
+        <button class="disc-filter" data-filter="single" aria-pressed="false" type="button">Singles</button>
+        <button class="disc-filter" data-filter="holiday" aria-pressed="false" type="button">Holiday Series</button>
+      </div>
+
+      <div class="disc-grid" id="disc-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="music-section" id="about">
+      <div class="music-about">
+        <div class="music-section-head">
+          <h2>About Ajasont</h2>
+          <p>A part-time, self-taught artist who learned piano as a child —
+          and made up original jingles instead of practicing the assigned
+          songs. That instinct for melody never left. Every track is written,
+          performed and produced independently.</p>
+        </div>
+        <div class="music-about-facts">
+          <div class="music-fact">
+            <h3>Roots</h3>
+            <p>Born in North Carolina, raised in New York, matured in Maryland.
+            The DMV is home and it shows in the sound.</p>
+          </div>
+          <div class="music-fact">
+            <h3>Influences</h3>
+            <p>Kanye West&rsquo;s <em>Graduation</em>, Lupe Fiasco&rsquo;s <em>The Cool</em>,
+            and The Notorious B.I.G.&rsquo;s <em>Ready To Die</em> — with production
+            sensibilities borrowed from Pharrell and Timbaland.</p>
+          </div>
+          <div class="music-fact">
+            <h3>The Holiday Tradition</h3>
+            <p>Since 2019, a new <em>Home For The Holidays</em> EP has dropped
+            every December — six entries and counting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Ajasont &mdash; distributed via UnitedMasters &middot; Built with HTML5, CSS3 &amp; JavaScript &mdash; no frameworks.
+  </footer>
+
+  <script>
+    (function () {
+      /* Platform pills in the hero */
+      var platforms = [
+        { name: 'Spotify',       url: ARTIST_LINKS.spotify,       brand: '#1DB954' },
+        { name: 'Apple Music',   url: ARTIST_LINKS.appleMusic,    brand: '#FA243C' },
+        { name: 'TIDAL',         url: ARTIST_LINKS.tidal,         brand: '#111111' },
+        { name: 'SoundCloud',    url: ARTIST_LINKS.soundcloud,    brand: '#FF5500' },
+        { name: 'Qobuz',         url: ARTIST_LINKS.qobuz,         brand: '#0070EF' },
+        { name: 'Yandex Music',  url: ARTIST_LINKS.yandex,        brand: '#FFCC00' },
+        { name: 'UnitedMasters', url: ARTIST_LINKS.unitedmasters, brand: '#F5C518' },
+        { name: 'ajasont.com',   url: ARTIST_LINKS.website,       brand: '#7C3AED' }
+      ];
+
+      var linkWrap = document.getElementById('platform-links');
+      platforms.forEach(function (p) {
+        var a = document.createElement('a');
+        a.className = 'platform-link';
+        a.href = p.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.style.setProperty('--brand', p.brand);
+        var dot = document.createElement('span');
+        dot.className = 'dot';
+        a.appendChild(dot);
+        a.appendChild(document.createTextNode(p.name));
+        linkWrap.appendChild(a);
+      });
+
+      /* Discography grid */
+      var grid = document.getElementById('disc-grid');
+
+      // Deterministic gradient per release so "cover art" is stable between visits
+      function artHues(title) {
+        var h = 0;
+        for (var i = 0; i < title.length; i++) h = (h * 31 + title.charCodeAt(i)) % 360;
+        return [h, (h + 50) % 360];
+      }
+
+      var platformLabels = {
+        spotify: 'Spotify', appleMusic: 'Apple Music', tidal: 'TIDAL',
+        soundcloud: 'SoundCloud', qobuz: 'Qobuz', yandex: 'Yandex Music',
+        unitedmasters: 'UnitedMasters', website: 'ajasont.com'
+      };
+
+      function render(filter) {
+        grid.innerHTML = '';
+        getReleases(filter).forEach(function (r, i) {
+          var card = document.createElement('article');
+          card.className = 'release-card';
+          card.style.animationDelay = (i * 0.04) + 's';
+
+          var hues = artHues(r.title);
+          var art = document.createElement('div');
+          art.className = 'release-art';
+          art.setAttribute('aria-hidden', 'true');
+          art.style.setProperty('--art-a', 'hsl(' + hues[0] + ', 55%, 45%)');
+          art.style.setProperty('--art-b', 'hsl(' + hues[1] + ', 60%, 35%)');
+          art.textContent = r.holiday ? '❄' : r.title.charAt(0);
+          card.appendChild(art);
+
+          var body = document.createElement('div');
+          body.className = 'release-body';
+
+          var meta = document.createElement('div');
+          meta.className = 'release-meta';
+          var type = document.createElement('span');
+          type.className = 'release-type' + (r.holiday ? ' release-type--holiday' : '');
+          type.textContent = r.holiday ? 'Holiday ' + TYPE_LABELS[r.type] : TYPE_LABELS[r.type];
+          var year = document.createElement('span');
+          year.className = 'release-year';
+          year.textContent = r.year;
+          meta.appendChild(type);
+          meta.appendChild(year);
+          body.appendChild(meta);
+
+          var title = document.createElement('h3');
+          title.className = 'release-title';
+          title.textContent = r.title;
+          body.appendChild(title);
+
+          if (r.note) {
+            var note = document.createElement('p');
+            note.className = 'release-note';
+            note.textContent = r.note;
+            body.appendChild(note);
+          }
+
+          var links = document.createElement('div');
+          links.className = 'release-links';
+          var entries = Object.keys(r.links);
+          if (entries.length) {
+            entries.forEach(function (key) {
+              links.appendChild(makeLink(platformLabels[key] + ' ↗', r.links[key]));
+            });
+          } else {
+            // No verified per-release URL — point at the artist catalog pages
+            links.appendChild(makeLink('Spotify ↗', ARTIST_LINKS.spotify));
+            links.appendChild(makeLink('Apple Music ↗', ARTIST_LINKS.appleMusic));
+          }
+          body.appendChild(links);
+
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+      }
+
+      function makeLink(label, url) {
+        var a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = label;
+        return a;
+      }
+
+      var filterBtns = document.querySelectorAll('.disc-filter');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+          render(btn.dataset.filter);
+        });
+      });
+
+      render('all');
+    })();
+  </script>
+
+</body>
+</html>
