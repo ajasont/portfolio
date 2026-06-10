@@ -1,0 +1,41 @@
+name: Build Chordsmith AU
+
+on:
+  push:
+    paths:
+      - "midi-chord-generator/**"
+      - ".github/workflows/build-plugin.yml"
+  pull_request:
+    paths:
+      - "midi-chord-generator/**"
+      - ".github/workflows/build-plugin.yml"
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    name: macOS Audio Unit
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        working-directory: midi-chord-generator
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        working-directory: midi-chord-generator
+        run: cmake --build build --config Release --target Chordsmith_AU
+
+      - name: Package component
+        working-directory: midi-chord-generator
+        run: |
+          AU_PATH=$(find build -name "Chordsmith.component" -type d | head -1)
+          echo "Found AU at: $AU_PATH"
+          mkdir -p artifact
+          ditto -c -k --sequesterRsrc --keepParent "$AU_PATH" artifact/Chordsmith-AU-macOS.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Chordsmith-AU-macOS
+          path: midi-chord-generator/artifact/Chordsmith-AU-macOS.zip
