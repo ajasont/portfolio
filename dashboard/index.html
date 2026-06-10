@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A private, client-side dashboard of your Claude requests — import your claude.ai data export to explore your history." />
+  <title>Claude Requests — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <nav aria-label="Main">
+    <span class="nav-name">Claude Requests</span>
+    <div class="nav-actions">
+      <span class="source-badge" id="source-badge">Sample data</span>
+      <button type="button" class="import-btn" id="import-btn">Import your data</button>
+      <input type="file" id="file-input" accept=".json,application/json" hidden />
+    </div>
+  </nav>
+
+  <main>
+
+    <header class="page-head">
+      <h1>Your Claude activity, <em>at a glance.</em></h1>
+      <p class="page-sub">
+        Every request you've sent, charted and searchable. Runs entirely in your
+        browser — your data never leaves this page.
+      </p>
+    </header>
+
+    <section class="import-zone" id="import-zone" aria-label="Import data">
+      <p>
+        <strong>Viewing sample data.</strong> To see your own requests, export your data from
+        <span class="path">claude.ai → Settings → Privacy → Export data</span>,
+        unzip the email attachment, then drop <code>conversations.json</code> here
+        (or use the Import button above).
+      </p>
+      <p class="import-error" id="import-error" role="alert" hidden></p>
+    </section>
+
+    <section class="stats" aria-label="Summary statistics">
+      <div class="stat-card">
+        <span class="stat-value" id="stat-requests">—</span>
+        <span class="stat-label">Requests sent</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-conversations">—</span>
+        <span class="stat-label">Conversations</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-active-days">—</span>
+        <span class="stat-label">Active days</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-avg">—</span>
+        <span class="stat-label">Requests / active day</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-busiest">—</span>
+        <span class="stat-label">Busiest day</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-range">—</span>
+        <span class="stat-label">First request</span>
+      </div>
+    </section>
+
+    <section class="charts" aria-label="Charts">
+
+      <div class="chart-card chart-card--wide">
+        <div class="chart-head">
+          <h2>Requests over time</h2>
+          <div class="range-toggle" role="group" aria-label="Time range">
+            <button type="button" data-range="30" aria-pressed="false">30d</button>
+            <button type="button" data-range="90" aria-pressed="false">90d</button>
+            <button type="button" data-range="all" aria-pressed="true">All</button>
+          </div>
+        </div>
+        <div class="bar-chart" id="timeline-chart" role="img" aria-label="Bar chart of requests over time"></div>
+        <div class="axis-labels" id="timeline-labels" aria-hidden="true"></div>
+      </div>
+
+      <div class="chart-card">
+        <h2>By day of week</h2>
+        <div class="bar-chart bar-chart--dow" id="dow-chart" role="img" aria-label="Bar chart of requests by day of week"></div>
+        <div class="axis-labels axis-labels--even" id="dow-labels" aria-hidden="true"></div>
+      </div>
+
+      <div class="chart-card">
+        <h2>By hour of day</h2>
+        <div class="bar-chart bar-chart--hours" id="hours-chart" role="img" aria-label="Bar chart of requests by hour of day"></div>
+        <div class="axis-labels axis-labels--even" id="hours-labels" aria-hidden="true"></div>
+      </div>
+
+    </section>
+
+    <section class="browser" aria-label="Browse conversations">
+      <div class="browser-head">
+        <h2>Conversations</h2>
+        <div class="browser-controls">
+          <input type="search" id="search-input" placeholder="Search requests…" aria-label="Search requests" />
+          <select id="sort-select" aria-label="Sort conversations">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="most">Most requests</option>
+          </select>
+        </div>
+      </div>
+      <p class="browser-count" id="browser-count" aria-live="polite"></p>
+      <div id="conversation-list"></div>
+      <button type="button" class="show-more" id="show-more" hidden>Show more</button>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>All parsing happens locally in your browser. Nothing is uploaded, stored, or sent anywhere.</p>
+  </footer>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
